@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BATEIL</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Dashboard BATEIL</h1>
+        <p class="lead"></p>
+      </div>
+      <div class="controls">
+        <label class="small">Filtrar año</label>
+        <select id="yearFilter" class="select"></select>
+        
+        <label class="small">Filtrar carrera</label>
+        <select id="programFilter" class="select"></select>
+        
+        <button id="resetBtn" class="btn">Restablecer</button>
+
+        <input id="csvInput" type="file" accept="text/csv" />
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="col">
+        <p id="statusMessage" class="small"></p>
+        
+        <div class="stack">
+          <div class="stats" id="topStats">
+            </div>
+
+          <div>
+            <h3 style="margin:10px 0 8px">Aspirantes por año </h3>
+            <canvas id="applicantsChart"></canvas>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap">
+            <div style="flex:1">
+              <h3 style="margin:10px 0 8px">Carreras más solicitadas </h3>
+              <canvas id="programsChart"></canvas>
+            </div>
+            <div style="width:260px">
+              <h3 style="margin:10px 0 8px">% Aprobados por año</h3>
+              <canvas id="passChart"></canvas>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:10px 0 8px">Tabla de datos</h3>
+            <div style="overflow:auto;max-height:240px">
+              <table id="dataTable">
+                <thead>
+                  <tr>
+                    <th data-sortable="year">Año</th>
+                    <th data-sortable="applicants">Aspirantes</th>
+                    <th>Carreras top</th>
+                    <th data-sortable="passRate">% Aprobados</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <aside class="col">
+        <div>
+          <h3>Instrucciones</h3>
+          <ol class="small" style="padding-left:16px">
+            <li><!----></li>
+            <li><!----></li>
+            <li><!----></li>
+          </ol>
+          <div style="margin-top:12px">
+            <label class="small">Descargar gráfico</label>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button id="dlApplicants" class="btn">Aspirantes</button>
+              <button id="dlPrograms" class="btn">Carreras</button>
+              <button id="dlPass" class="btn">% Aprobados</button>
+            </div>
+          </div>
+          <div class="footer"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
